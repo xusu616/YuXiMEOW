@@ -1,0 +1,11 @@
+.local/
+__pycache__/
+.venv/
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+cookies*.json
+*.har

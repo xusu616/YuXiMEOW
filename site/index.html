@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="语汐汐喵的动态存档。把日常、照片和碎碎念留在这里。">
+  <title>语汐汐喵 / YuXiMEOW</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到动态</a>
+  <div class="layout">
+    <aside class="left-column" aria-label="主导航">
+      <div class="left-inner">
+        <a class="brand" href="#" aria-label="回到主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.3L15 9.5 23.5 22h-6.7l-5.2-7.6L5 22H1.7l8.4-9.6L.5 1.2h6.9l4.7 7 6.8-7ZM17.7 20h1.8L6.4 3.1H4.5L17.7 20Z"/></svg><span class="archive-label">ARCHIVE</span></a>
+        <nav id="navigation"></nav>
+        <a class="primary-button original-profile" href="https://x.com/Yuxi520Lingyue" target="_blank" rel="noreferrer">查看原主页</a>
+        <div class="sidebar-note">把每一次喵喵，都留在这里。</div>
+        <div class="account" id="account"></div>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <header class="page-header">
+        <button class="icon-button" id="back-top" aria-label="返回顶部"></button>
+        <div class="header-copy"><h1 id="header-name">语汐汐喵</h1><p id="header-subtitle">正在载入存档…</p></div>
+        <button class="icon-button mobile-theme" id="mobile-theme" aria-label="切换明暗主题"></button>
+      </header>
+      <section id="profile" aria-label="个人资料"></section>
+      <div class="archive-strip"><span id="archive-strip-text">日常有迹可循，回忆有处可寻。</span><button class="text-button" data-action="about">关于存档</button></div>
+      <nav class="tabs" role="tablist" aria-label="动态分类">
+        <button id="tab-posts" role="tab" aria-selected="true" aria-controls="timeline" tabindex="0" data-tab="posts">帖子</button>
+        <button id="tab-replies" role="tab" aria-selected="false" aria-controls="timeline" tabindex="-1" data-tab="replies">回复</button>
+        <button id="tab-media" role="tab" aria-selected="false" aria-controls="timeline" tabindex="-1" data-tab="media">媒体</button>
+        <button id="tab-bookmarks" role="tab" aria-selected="false" aria-controls="timeline" tabindex="-1" data-tab="bookmarks">书签</button>
+      </nav>
+      <section class="timeline-tools" aria-label="筛选动态">
+        <label class="inline-search"><span id="inline-search-icon"></span><input id="query" type="search" placeholder="搜索她的碎碎念" aria-label="搜索存档"></label>
+        <select id="sort" aria-label="排序"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select>
+        <select id="month" aria-label="按月份筛选"><option value="all">全部月份</option></select>
+      </section>
+      <p class="result-summary" id="result-summary" role="status"></p>
+      <section id="timeline" role="tabpanel" aria-labelledby="tab-posts"></section>
+      <div class="timeline-end" id="timeline-end" hidden><span class="end-line"></span><span>这些喵喵，已经好好收下了。</span><span class="end-line"></span></div>
+      <noscript><p class="empty">需要启用 JavaScript 才能浏览动态。也可以直接<a href="data/archive.json">下载 JSON 存档</a>。</p></noscript>
+    </main>
+
+    <aside class="right-column" aria-label="存档信息">
+      <div class="right-inner">
+        <label class="search-box"><span id="right-search-icon"></span><input id="right-query" type="search" placeholder="搜索" aria-label="搜索全部动态"></label>
+        <section class="side-card keepsake"><span class="eyebrow">YuXiMEOW</span><h2>喵喵，永久保存。</h2><p>日常和碎碎念，<br>都在这里慢慢翻。</p><div class="keepsake-avatar" id="keepsake-avatar"></div><span class="keepsake-caption">属于语汐的小小时间胶囊</span></section>
+        <section class="side-card" id="stats"><h2>关于这份存档</h2><p class="muted">正在读取…</p></section>
+        <section class="side-card month-card"><h2>翻翻以前</h2><div id="month-links"></div></section>
+        <footer class="site-footer"><button class="text-button" data-action="about">存档说明</button><span>·</span><a href="https://github.com/xusu616/YuXiMEOW" target="_blank" rel="noreferrer">GitHub</a><span>·</span><button class="text-button" id="theme-toggle">浅色模式</button><p>非 X 官方网站 · 数据为保存时的快照</p></footer>
+      </div>
+    </aside>
+  </div>
+  <dialog id="detail-dialog" class="detail-dialog"><button class="icon-button dialog-close" data-close="detail-dialog" aria-label="关闭详情"></button><div id="detail-content"></div></dialog>
+  <dialog id="media-dialog" class="media-dialog"><button class="icon-button dialog-close" data-close="media-dialog" aria-label="关闭图片"></button><button class="icon-button media-prev" id="media-prev" aria-label="上一张"></button><figure><img id="large-image" alt=""><figcaption id="image-caption"></figcaption></figure><button class="icon-button media-next" id="media-next" aria-label="下一张"></button></dialog>
+  <dialog id="about-dialog" class="about-dialog"><button class="icon-button dialog-close" data-close="about-dialog" aria-label="关闭存档说明"></button><div id="about-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
