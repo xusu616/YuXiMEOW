@@ -49,7 +49,7 @@ def validate():
     index = (SITE / "index.html").read_text(encoding="utf-8")
     for relative in re.findall(r'(?:src|href)="([^"#]+)"', index):
         if not relative.startswith("https:"):
-            assert (SITE / relative).is_file(), f"Missing page asset: {relative}"
+            assert (SITE / relative.split("?", 1)[0]).is_file(), f"Missing page asset: {relative}"
     print(f"PASS: {len(posts)} posts, {len(manifest)} local media files, {size / 1_000_000:.2f} MB; all references and SHA-256 checksums valid.")
 
 

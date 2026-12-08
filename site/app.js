@@ -220,8 +220,9 @@ function renderTimeline() {
   navigation();
 }
 
-function chooseTab(tab) {
+function chooseTab(tab, updateUrl = true) {
   currentTab = tab;
+  if (updateUrl) history.replaceState(null, "", location.pathname + location.search + (tab === "posts" ? "" : `#${tab}`));
   renderTimeline();
 }
 
@@ -229,6 +230,7 @@ function showDetail(id) {
   const post = archive.posts.find((item) => item.id === id);
   if (!post) { toast("这条动态未包含在当前存档中。"); return; }
   const replies = archive.posts.filter((item) => item.replyTo && item.replyTo.status === id);
+  $("#detail-dialog").dataset.postId = id;
   $("#detail-content").innerHTML = `<h2>帖子</h2>${postMarkup(post, true)}${replies.length ? `<div class="reply-section-title">已保存的回复</div>${replies.map((item) => postMarkup(item, false, true)).join("")}` : ""}<p class="detail-note">互动数量为保存时的快照。这里只显示已收录的回复。</p>`;
   if (!$("#detail-dialog").open) $("#detail-dialog").showModal();
 }
@@ -274,7 +276,16 @@ function setQuery(value) {
 function route() {
   const hash = location.hash.slice(1);
   if (hash.startsWith("post/")) { showDetail(hash.slice(5)); return; }
-  if (["media", "replies", "bookmarks"].includes(hash)) chooseTab(hash);
+  if ($("#detail-dialog").open) $("#detail-dialog").close();
+  if (["media", "replies", "bookmarks"].includes(hash)) chooseTab(hash, false);
+  else if (hash === "") chooseTab("posts", false);
+}
+
+function closeDialog(dialog) {
+  if (dialog.id === "detail-dialog" && location.hash === `#post/${dialog.dataset.postId}`) {
+    history.replaceState(null, "", location.pathname + location.search + (currentTab === "posts" ? "" : `#${currentTab}`));
+  }
+  dialog.close();
 }
 
 function wireEvents() {
@@ -301,7 +312,7 @@ function wireEvents() {
     const target = event.target.closest("button,a,[data-profile-image]");
     if (target) {
       if (target.dataset.tab) { chooseTab(target.dataset.tab); return; }
-      if (target.dataset.close) { document.getElementById(target.dataset.close).close(); return; }
+      if (target.dataset.close) { closeDialog(document.getElementById(target.dataset.close)); return; }
       if (target.dataset.action === "about") { $("#about-dialog").showModal(); return; }
       if (target.dataset.view) {
         event.preventDefault();
@@ -340,9 +351,9 @@ function wireEvents() {
     if (["Enter", " "].includes(event.key) && event.target.matches(".profile-banner")) { event.preventDefault(); showImage([{ src: archive.profile.banner, caption: "语汐的封面" }], 0); }
   });
   document.querySelectorAll("dialog").forEach((dialog) => {
-    dialog.addEventListener("click", (event) => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close(); } });
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) { const bounds = dialog.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog(dialog); } });
+    dialog.addEventListener("cancel", (event) => { event.preventDefault(); closeDialog(dialog); });
   });
-  $("#detail-dialog").addEventListener("close", () => { if (location.hash.startsWith("#post/")) history.replaceState(null, "", location.pathname + location.search); });
   window.addEventListener("hashchange", route);
 }
 
